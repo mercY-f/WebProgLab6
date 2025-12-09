@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Расписание занятий - Лабораторная работа 6</title>
+    <link rel="stylesheet" href="schedule.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Заголовок с датой и неделей -->
+        <header class="header">
+            <div class="header-left">
+                <span class="icon">📅</span>
+                <span class="title">Расписание</span>
+            </div>
+            <div class="header-center">
+                <div class="date-display" id="dateDisplay">09.12.2024</div>
+            </div>
+            <div class="header-right">
+                <div class="week-display" id="weekDisplay" title="Номер недели">
+                    <span class="week-type" id="weekType">верхняя</span>
+                    <span class="week-label">неделя</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Фильтры -->
+        <div class="filters-section">
+            <!-- Поиск по предмету -->
+            <div class="search-box">
+                <input type="text" id="searchInput" class="search-input" placeholder="Поиск предмета">
+                <button id="searchBtn" class="search-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Выпадающие фильтры -->
+            <div class="filter-dropdowns">
+                <div class="filter-group">
+                    <select id="courseFilter" class="filter-select">
+                        <option value="">Курс</option>
+                        <option value="1">1 курс</option>
+                        <option value="2">2 курс</option>
+                        <option value="3">3 курс</option>
+                        <option value="4">4 курс</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <select id="groupFilter" class="filter-select">
+                        <option value="">Группа</option>
+                        <option value="ИВТ-1">ИВТ-1</option>
+                        <option value="ИВТ-2">ИВТ-2</option>
+                        <option value="ИВТ-3">ИВТ-3</option>
+                        <option value="ИВТ-4">ИВТ-4</option>
+                        <option value="ИВТ-5">ИВТ-5</option>
+                        <option value="Программисты-1">Программисты-1</option>
+                        <option value="Программисты-2">Программисты-2</option>
+                        <option value="Администраторы-1">Админ-1</option>
+                        <option value="Администраторы-2">Админ-2</option>
+                        <option value="Дизайнеры-1">Дизайнеры-1</option>
+                        <option value="Дизайнеры-2">Дизайнеры-2</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <select id="dayFilter" class="filter-select">
+                        <option value="">День</option>
+                        <option value="monday">Понедельник</option>
+                        <option value="tuesday">Вторник</option>
+                        <option value="wednesday">Среда</option>
+                        <option value="thursday">Четверг</option>
+                        <option value="friday">Пятница</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Уведомление о загруженных фильтрах -->
+        <div class="filters-notice hidden" id="filtersNotice">
+            ✅ Фильтры восстановлены из предыдущей сессии
+        </div>
+
+        <!-- Контейнер расписания -->
+        <div class="schedule-container" id="scheduleContainer">
+            <!-- Расписание загружается через JavaScript -->
+        </div>
+
+        <!-- Индикатор загрузки -->
+        <div id="loader" class="loader">
+            <div class="spinner"></div>
+            <span>Загрузка расписания...</span>
+        </div>
+    </div>
+
+    <script src="schedule.js"></script>
+</body>
+
+</html>

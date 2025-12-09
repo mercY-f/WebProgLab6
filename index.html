@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJAX Поиск - Лабораторная работа 6</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Секция поиска -->
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" id="searchInput" class="search-input" placeholder="AJAX Search">
+                <button id="searchBtn" class="search-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Выбор типа данных -->
+            <div class="type-selector">
+                <label class="radio-label">
+                    <input type="radio" name="dataType" value="nickname" checked>
+                    <span class="radio-custom"></span>
+                    Nicknames
+                </label>
+                <label class="radio-label">
+                    <input type="radio" name="dataType" value="news">
+                    <span class="radio-custom"></span>
+                    News
+                </label>
+            </div>
+        </div>
+
+        <!-- Секция результатов -->
+        <div class="results-section">
+            <div class="results-header">
+                <h2>Table Results</h2>
+            </div>
+            
+            <div class="results-container" id="resultsContainer">
+                <p class="placeholder-text">Нажмите кнопку поиска для загрузки данных</p>
+            </div>
+
+            <!-- Кнопка загрузить еще -->
+            <button id="loadMoreBtn" class="load-more-btn" style="display: none;">
+                Загрузить ещё
+            </button>
+
+            <!-- Индикатор загрузки -->
+            <div id="loader" class="loader" style="display: none;">
+                <div class="spinner"></div>
+                <span>Загрузка...</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

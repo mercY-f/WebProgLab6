@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новости - Лабораторная работа 6</title>
+    <link rel="stylesheet" href="news.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Заголовок -->
+        <header class="header">
+            <h1>📰 Новости</h1>
+            <a href="index.html" class="back-link">← Назад к поиску</a>
+        </header>
+
+        <!-- Поиск -->
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" id="searchInput" class="search-input" placeholder="Поиск по новостям...">
+                <button id="searchBtn" class="search-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Контейнер новостей -->
+        <div class="news-container" id="newsContainer">
+            <!-- Новости загружаются через AJAX -->
+        </div>
+
+        <!-- Индикатор загрузки -->
+        <div id="loader" class="loader">
+            <div class="spinner"></div>
+            <span>Загрузка новостей...</span>
+        </div>
+
+        <!-- Пагинация -->
+        <div class="pagination" id="pagination">
+            <!-- Кнопки страниц генерируются динамически -->
+        </div>
+    </div>
+
+    <!-- Модальное окно -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modal">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-content" id="modalContent">
+                <div class="modal-loader">
+                    <div class="spinner"></div>
+                    <span>Загрузка...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="news.js"></script>
+</body>
+
+</html>
